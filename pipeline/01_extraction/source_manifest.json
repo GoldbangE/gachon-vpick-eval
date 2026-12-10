@@ -1,0 +1,118 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "source": "judge/full_video_extraction.py",
+      "release": "actual/judge/full_video_extraction.py",
+      "source_sha256": "d236d05dbb5816cbee875ad6ee7147ecd6c9761b7fa44e9cd98d8cdfb4fb5f42",
+      "release_sha256": "df1ab062bfa27ec8187247380b766c8ce6844bdbf9ca3225c7981351e8af6cf7",
+      "byte_identical": false,
+      "changed_lines": [
+        "-from luna_forced_choice_repeats import sha",
+        "+from source_hash import sha"
+      ]
+    },
+    {
+      "source": "judge/structured_video_extraction.py",
+      "release": "actual/judge/structured_video_extraction.py",
+      "source_sha256": "fc3d7d3ec1b8067ff6059d5b4a1884df9bd9f805b99417b5121457624248ff58",
+      "release_sha256": "fc3d7d3ec1b8067ff6059d5b4a1884df9bd9f805b99417b5121457624248ff58",
+      "byte_identical": true,
+      "changed_lines": []
+    },
+    {
+      "source": "judge/resolve_extraction_uncertainty.py",
+      "release": "actual/judge/resolve_extraction_uncertainty.py",
+      "source_sha256": "fb7375f07efcc8a927581049fed01d1edb004b238d7f781f83b2ea4f0c2a9068",
+      "release_sha256": "b37a0479c0b11a1403ad24d477da5a48a2efc9acdf5ca707f5f66e6cf954db80",
+      "byte_identical": false,
+      "changed_lines": [
+        "-from luna_forced_choice_repeats import sha",
+        "+from source_hash import sha"
+      ]
+    },
+    {
+      "source": "judge/sol_frame_gap_review.py",
+      "release": "actual/judge/sol_frame_gap_review.py",
+      "source_sha256": "c3c39cf5c097b55d5741a5271171fa465e8e004d90f30d211e059eaf3bc6bca7",
+      "release_sha256": "c3c39cf5c097b55d5741a5271171fa465e8e004d90f30d211e059eaf3bc6bca7",
+      "byte_identical": true,
+      "changed_lines": []
+    },
+    {
+      "source": "judge/prepare_human_review.py",
+      "release": "actual/judge/prepare_human_review.py",
+      "source_sha256": "5633658f11eec2c2d49e0fe7e7887824a187c0812e5e0a639cbbbe82a480f0a6",
+      "release_sha256": "5633658f11eec2c2d49e0fe7e7887824a187c0812e5e0a639cbbbe82a480f0a6",
+      "byte_identical": true,
+      "changed_lines": []
+    },
+    {
+      "source": "judge/codex_cache_runner.py",
+      "release": "actual/judge/codex_cache_runner.py",
+      "source_sha256": "b048a62c14dc1e83a82ebc98db88e7e267f941c16ed5b9764d625686e368168f",
+      "release_sha256": "375ee5723c35a4b6dab6475d511b7cc44db1b1fce9c51b5d1eee547ae1d71185",
+      "byte_identical": false,
+      "changed_lines": [
+        "-from codex_capability_screen import validate_schema",
+        "+from schema_validation import validate_schema"
+      ]
+    },
+    {
+      "source": "judge/extraction_format.py",
+      "release": "actual/judge/extraction_format.py",
+      "source_sha256": "29b93eecad1755f9c8c570c0ad18fd7d7dfc18483ef0dc0d0edead64b645daa9",
+      "release_sha256": "29b93eecad1755f9c8c570c0ad18fd7d7dfc18483ef0dc0d0edead64b645daa9",
+      "byte_identical": true,
+      "changed_lines": []
+    },
+    {
+      "source": "judge/extraction_api_budget.py",
+      "release": "actual/judge/extraction_api_budget.py",
+      "source_sha256": "2ff64f51b7e5387d3a35589d35bad5989fb9a3f10bffc65c3b05bc0dd3efea66",
+      "release_sha256": "2ff64f51b7e5387d3a35589d35bad5989fb9a3f10bffc65c3b05bc0dd3efea66",
+      "byte_identical": true,
+      "changed_lines": []
+    },
+    {
+      "source": "judge/openai_runner.py",
+      "release": "actual/judge/openai_runner.py",
+      "source_sha256": "fec11e432a9e29e5feffad6602c69284a692a872b15ec3d0cbe7f51ef5aecdbd",
+      "release_sha256": "fec11e432a9e29e5feffad6602c69284a692a872b15ec3d0cbe7f51ef5aecdbd",
+      "byte_identical": true,
+      "changed_lines": []
+    },
+    {
+      "source": "experiment_records/concise_information_20261206_v1/build.py",
+      "release": "actual/experiment_records/concise_information_20261206_v1/build.py",
+      "source_sha256": "21c5f4b1b16e634571411a487a762e11e52e9623a7cda94218e15759b23f7152",
+      "release_sha256": "21c5f4b1b16e634571411a487a762e11e52e9623a7cda94218e15759b23f7152",
+      "byte_identical": true,
+      "changed_lines": []
+    },
+    {
+      "source": "experiment_records/concise_information_20261206_v1/normalize.py",
+      "release": "actual/experiment_records/concise_information_20261206_v1/normalize.py",
+      "source_sha256": "8efc96b10a7a116d7c6b3e77f2af28f112fcce6413caaf5f9eebbb8c5827dd1c",
+      "release_sha256": "8efc96b10a7a116d7c6b3e77f2af28f112fcce6413caaf5f9eebbb8c5827dd1c",
+      "byte_identical": true,
+      "changed_lines": []
+    },
+    {
+      "source": "judge/luna_forced_choice_repeats.py",
+      "release": "actual/judge/source_hash.py",
+      "source_sha256": "388d4d67c03b7ccf7f4c77f68941573ae7df59d746f7f55170a61fe9e1b7328f",
+      "release_sha256": "686f73ab9c23339517365a2f9e3352209afd64ecb1e0519f3ae1223ba48ce442",
+      "byte_identical": false,
+      "change": "needed pure helper extracted; unrelated experiment runner omitted"
+    },
+    {
+      "source": "judge/codex_capability_screen.py",
+      "release": "actual/judge/schema_validation.py",
+      "source_sha256": "c83938844173e68a3b5786b5b703d46c099db78e9b6967526f7a27e3b53b99ee",
+      "release_sha256": "3a30a87d9f8093144fffc9700e0a89f6b36110dc6bd64d844d40313b70c1a5a9",
+      "byte_identical": false,
+      "change": "needed pure helper extracted; unrelated experiment runner omitted"
+    }
+  ]
+}

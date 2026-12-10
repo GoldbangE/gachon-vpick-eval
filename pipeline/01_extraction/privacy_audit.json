@@ -1,0 +1,8 @@
+{
+  "file_count": 32,
+  "python_source_files": 13,
+  "prompt_and_schema_files": 10,
+  "private_media_or_result_files": 0,
+  "credential_literals_found": 0,
+  "scope": "allowlisted source/docs only; semantic privacy audit of arbitrary future inputs not implied"
+}

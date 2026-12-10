@@ -1,0 +1,269 @@
+{
+  "type": "object",
+  "properties": {
+    "persons": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "visual_description": {
+            "type": "string"
+          },
+          "identification_uncertainty": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "visual_description",
+          "identification_uncertainty"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "scenes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "start_sec": {
+            "type": "number"
+          },
+          "end_sec": {
+            "type": "number"
+          },
+          "title": {
+            "type": "string"
+          },
+          "context": {
+            "type": "string"
+          },
+          "person_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "start_sec",
+          "end_sec",
+          "title",
+          "context",
+          "person_ids",
+          "evidence_ids"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "scene_id": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "speech",
+              "action",
+              "state",
+              "onscreen_text"
+            ]
+          },
+          "actor_id": {
+            "type": "string"
+          },
+          "recipient_or_object": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "verbatim_if_available": {
+            "type": "string"
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "support_intervals": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "start_sec": {
+                  "type": "number"
+                },
+                "end_sec": {
+                  "type": "number"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "start_sec",
+                "end_sec",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "source_modality": {
+            "type": "string",
+            "enum": [
+              "visual",
+              "transcript",
+              "onscreen_text",
+              "combined"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "supported",
+              "uncertain"
+            ]
+          },
+          "uncertainty": {
+            "type": "string"
+          },
+          "outside_context_dependency": {
+            "type": "string"
+          },
+          "uncertainty_codes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "FRAME_GAP",
+                "VISUAL_UNCLEAR",
+                "SPEAKER_UNKNOWN",
+                "TRANSCRIPT_CONFLICT",
+                "ENTITY_AMBIGUOUS",
+                "BOUNDARY_CONTEXT",
+                "INFERENCE_REQUIRED"
+              ]
+            }
+          },
+          "visual_followup_possible": {
+            "type": "boolean"
+          },
+          "visual_followup_question": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "scene_id",
+          "type",
+          "actor_id",
+          "recipient_or_object",
+          "content",
+          "verbatim_if_available",
+          "evidence_ids",
+          "support_intervals",
+          "source_modality",
+          "status",
+          "uncertainty",
+          "outside_context_dependency",
+          "uncertainty_codes",
+          "visual_followup_possible",
+          "visual_followup_question"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "record_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "question_answer",
+              "request_response",
+              "correction",
+              "temporal",
+              "other"
+            ]
+          },
+          "description": {
+            "type": "string"
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "supported",
+              "uncertain"
+            ]
+          },
+          "uncertainty": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "record_ids",
+          "type",
+          "description",
+          "evidence_ids",
+          "status",
+          "uncertainty"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "input_limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "persons",
+    "scenes",
+    "records",
+    "relations",
+    "input_limitations"
+  ],
+  "additionalProperties": false
+}

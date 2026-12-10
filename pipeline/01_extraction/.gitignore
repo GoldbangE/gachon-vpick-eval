@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+*.mp4
+*.mov
+*.mkv
+*.wav
+*.mp3
+*.jpg
+*.jpeg
+*.png
+.env
+actual/tmp/
+actual/experiment_records/*
+!actual/experiment_records/concise_information_20261206_v1/
+actual/experiment_records/concise_information_20261206_v1/*
+!actual/experiment_records/concise_information_20261206_v1/build.py
+!actual/experiment_records/concise_information_20261206_v1/normalize.py
