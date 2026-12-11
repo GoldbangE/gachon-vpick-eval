@@ -16,6 +16,8 @@
 | `--reference-pairs-csv` | `slot`, `short_id`, `long_id` 열이 있는 참조 연결 CSV. |
 | `--reference-spans-csv` | `slot`, `span_index`, `long_start_s`, `long_end_s` 열이 있는 참조 세부 구간 CSV. |
 
+`finality.json`에는 `status`, `videos`, `included_questions`가 필요하다. `status`는 `final_for_evaluation`이며 나머지 두 값은 시험지 파일의 실제 본편 수와 문항 수다. 데이터셋을 평가용으로 확정할 때 로컬에서 작성한다. 문항별 `human_review_complete`가 거짓이어도 데이터셋의 최종 사용 상태와는 구별해 기록한다.
+
 `prepare.py`는 문항을 생성하지 않는다. 영상별 공통 시험지, 각 쇼츠 구간에서 확인 가능한 본편 기록, 선택 사유를 로컬 `--out`에 동결한다. 내용 근거가 구간 경계에 걸치거나 순서가 뒤집히는 경우 기존 [구간 선택 규칙](segments.py)에 따라 제외한다. 시험지와 정답표를 보고 기록을 선택하지 않는다.
 
 ## 실행
