@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="850" viewBox="0 0 1700 850" role="img" aria-label="본편 영상 정보 추출·정리 파이프라인">
+<rect width="1700" height="850" fill="#ffffff"/>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#444444"/></marker></defs>
+<text x="60" y="65" fill="#111111" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="34" font-weight="700">1단계 · 본편 영상 정보 추출·정리</text>
+<text x="60" y="101" fill="#555555" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="17" font-weight="400">화면과 전사를 시간별 기록으로 만들고, 모호한 사실을 보강·검수해 재사용</text>
+<rect x="55" y="170" width="330" height="180" rx="18" fill="#ffffff" stroke="#444444" stroke-width="2"/>
+<text x="75" y="204" fill="#111111" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="14" font-weight="700">입력</text>
+<text x="75" y="242" fill="#111111" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="21" font-weight="700">본편 영상</text>
+<text x="75" y="277" fill="#555555" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="16" font-weight="400">원본 화면 · 음성</text>
+<text x="75" y="304" fill="#555555" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="16" font-weight="400">원본 시각</text>
+<rect x="455" y="170" width="330" height="180" rx="18" fill="#ffffff" stroke="#444444" stroke-width="2"/>
+<text x="475" y="204" fill="#111111" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="14" font-weight="700">01  코드 + 로컬 ASR</text>
+<text x="475" y="242" fill="#111111" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="21" font-weight="700">입력 준비</text>
+<text x="475" y="277" fill="#555555" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="16" font-weight="400">시각이 붙은 화면 프레임</text>
+<text x="475" y="304" fill="#555555" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="16" font-weight="400">미검증 음성 전사</text>
+<rect x="855" y="170" width="330" height="180" rx="18" fill="#ffffff" stroke="#444444" stroke-width="2"/>
+<text x="875" y="204" fill="#111111" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="14" font-weight="700">02  AI · Terra medium</text>
+<text x="875" y="242" fill="#111111" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="21" font-weight="700">구간별 정보 추출</text>
+<text x="875" y="277" fill="#555555" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="16" font-weight="400">인물 · 장면 · 내용 · 관계</text>
+<text x="875" y="304" fill="#555555" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="16" font-weight="400">근거 ID · 시각 · 불확실성</text>
+<rect x="1255" y="170" width="330" height="180" rx="18" fill="#ffffff" stroke="#444444" stroke-width="2"/>
+<text x="1275" y="204" fill="#111111" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="14" font-weight="700">03  코드</text>
+<text x="1275" y="242" fill="#111111" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="21" font-weight="700">형식 검사·보강 분류</text>
+<text x="1275" y="277" fill="#555555" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="16" font-weight="400">ID · 구간 · 필드 검사</text>
+<text x="1275" y="304" fill="#555555" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="16" font-weight="400">화면 보강 / 개별 검수 분기</text>
+<polyline points="385,260 455,260" fill="none" stroke="#444444" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="785,260 855,260" fill="none" stroke="#444444" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="1185,260 1255,260" fill="none" stroke="#444444" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="1255" y="510" width="330" height="180" rx="18" fill="#ffffff" stroke="#444444" stroke-width="2"/>
+<text x="1275" y="544" fill="#111111" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="14" font-weight="700">04  AI · Terra / Sol</text>
+<text x="1275" y="582" fill="#111111" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="21" font-weight="700">추가 화면 확인</text>
+<text x="1275" y="617" fill="#555555" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="16" font-weight="400">해당 시각의 인접 프레임</text>
+<text x="1275" y="644" fill="#555555" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="16" font-weight="400">확인된 범위로 기록 보강</text>
+<rect x="855" y="510" width="330" height="180" rx="18" fill="#ffffff" stroke="#444444" stroke-width="2"/>
+<text x="875" y="544" fill="#111111" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="14" font-weight="700">05  사람</text>
+<text x="875" y="582" fill="#111111" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="21" font-weight="700">필요한 개별 검수</text>
+<text x="875" y="617" fill="#555555" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="16" font-weight="400">영상 · 전사 · 자막 확인</text>
+<text x="875" y="644" fill="#555555" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="16" font-weight="400">유지 · 수정 · 보류 · 제외</text>
+<rect x="455" y="510" width="330" height="180" rx="18" fill="#ffffff" stroke="#444444" stroke-width="2"/>
+<text x="475" y="544" fill="#111111" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="14" font-weight="700">06  코드</text>
+<text x="475" y="582" fill="#111111" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="21" font-weight="700">최종 내용 정리</text>
+<text x="475" y="617" fill="#555555" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="16" font-weight="400">저장된 판정·표현 반영</text>
+<text x="475" y="644" fill="#555555" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="16" font-weight="400">출처 · 근거 · 확인 상태 분리</text>
+<rect x="55" y="510" width="330" height="180" rx="18" fill="#ffffff" stroke="#444444" stroke-width="2"/>
+<text x="75" y="544" fill="#111111" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="14" font-weight="700">출력</text>
+<text x="75" y="582" fill="#111111" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="21" font-weight="700">본편별 내용 JSON</text>
+<text x="75" y="617" fill="#555555" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="16" font-weight="400">persons · scenes · records</text>
+<text x="75" y="644" fill="#555555" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="16" font-weight="400">relations · verification</text>
+<polyline points="1450,350 1450,510" fill="none" stroke="#444444" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="1290,350 1290,420 1020,420 1020,510" fill="none" stroke="#444444" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="855,600 785,600" fill="none" stroke="#444444" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="1255,630 1215,630 1215,745 620,745 620,690" fill="none" stroke="#444444" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="455,600 385,600" fill="none" stroke="#444444" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+</svg>
