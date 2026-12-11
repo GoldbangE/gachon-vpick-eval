@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="860" viewBox="0 0 1600 860" role="img" aria-label="2단계 · 본편 공통 시험지 생성">
+<rect width="1600" height="860" fill="#ffffff"/>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#444444"/></marker></defs>
+<text x="60" y="66" fill="#111111" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="34" font-weight="700">2단계 · 본편 공통 시험지 생성</text>
+<text x="60" y="102" fill="#555555" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="17">하나의 본편에서 만든 시험지를 모든 참조·후보 쇼츠에 공통으로 사용</text>
+<rect x="55" y="180" width="320" height="180" rx="18" fill="#ffffff" stroke="#444444" stroke-width="2"/>
+<text x="75" y="214" fill="#444444" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="14" font-weight="700">입력</text>
+<text x="75" y="252" fill="#111111" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="22" font-weight="700">본편 추출 텍스트</text>
+<text x="75" y="286" fill="#555555" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="16" font-weight="400">내용 기록 · 근거 시각</text>
+<text x="75" y="313" fill="#555555" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="16" font-weight="400">장면/인물 문맥 · 불확실성</text>
+<rect x="445" y="180" width="320" height="180" rx="18" fill="#ffffff" stroke="#444444" stroke-width="2"/>
+<text x="465" y="214" fill="#444444" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="14" font-weight="700">01  AI · Sol high</text>
+<text x="465" y="252" fill="#111111" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="22" font-weight="700">질문 초안 생성</text>
+<text x="465" y="286" fill="#555555" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="16" font-weight="400">질문 · 단일 정답 · 원문 인용</text>
+<text x="465" y="313" fill="#555555" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="16" font-weight="400">보류·쉬운 문항 후보 표시</text>
+<rect x="835" y="180" width="320" height="180" rx="18" fill="#ffffff" stroke="#444444" stroke-width="2"/>
+<text x="855" y="214" fill="#444444" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="14" font-weight="700">02  AI · Luna medium</text>
+<text x="855" y="252" fill="#111111" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="22" font-weight="700">무자료 풀이 검사</text>
+<text x="855" y="286" fill="#555555" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="16" font-weight="400">질문만 보고 독립 풀이</text>
+<text x="855" y="313" fill="#555555" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="16" font-weight="400">답변과 기준 정답 별도 비교</text>
+<rect x="1225" y="180" width="320" height="180" rx="18" fill="#ffffff" stroke="#444444" stroke-width="2"/>
+<text x="1245" y="214" fill="#444444" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="14" font-weight="700">03  AI 보조 + 사람</text>
+<text x="1245" y="252" fill="#111111" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="22" font-weight="700">개별 문항 검토</text>
+<text x="1245" y="286" fill="#555555" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="16" font-weight="400">근거·모호함·복합 문항 확인</text>
+<text x="1245" y="313" fill="#555555" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="16" font-weight="400">유지 · 수정 · 제외 판단</text>
+<polyline points="375,270 445,270" fill="none" stroke="#444444" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#arrow)"/>
+<polyline points="765,270 835,270" fill="none" stroke="#444444" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#arrow)"/>
+<polyline points="1155,270 1225,270" fill="none" stroke="#444444" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#arrow)"/>
+<rect x="1225" y="500" width="320" height="180" rx="18" fill="#ffffff" stroke="#444444" stroke-width="2"/>
+<text x="1245" y="534" fill="#444444" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="14" font-weight="700">04  AI · Sol low</text>
+<text x="1245" y="572" fill="#111111" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="22" font-weight="700">오답 선택지 생성</text>
+<text x="1245" y="606" fill="#555555" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="16" font-weight="400">고정 질문·정답에 오답 4개</text>
+<text x="1245" y="633" fill="#555555" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="16" font-weight="400">코드가 A–E 선택지 구성</text>
+<rect x="835" y="500" width="320" height="180" rx="18" fill="#ffffff" stroke="#444444" stroke-width="2"/>
+<text x="855" y="534" fill="#444444" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="14" font-weight="700">05  AI · Luna medium</text>
+<text x="855" y="572" fill="#111111" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="22" font-weight="700">객관식 자료 검사</text>
+<text x="855" y="606" fill="#555555" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="16" font-weight="400">무자료 / 자료 제공 각 1문항</text>
+<text x="855" y="633" fill="#555555" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="16" font-weight="400">정답표 없이 A–E 또는 U</text>
+<rect x="445" y="500" width="320" height="180" rx="18" fill="#ffffff" stroke="#444444" stroke-width="2"/>
+<text x="465" y="534" fill="#444444" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="14" font-weight="700">06  코드</text>
+<text x="465" y="572" fill="#111111" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="22" font-weight="700">시험지 고정</text>
+<text x="465" y="606" fill="#555555" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="16" font-weight="400">통과 문항과 정답표 분리</text>
+<text x="465" y="633" fill="#555555" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="16" font-weight="400">같은 본편에 같은 시험지 재사용</text>
+<polyline points="1385,360 1385,500" fill="none" stroke="#444444" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#arrow)"/>
+<polyline points="1225,590 1155,590" fill="none" stroke="#444444" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#arrow)"/>
+<polyline points="835,590 765,590" fill="none" stroke="#444444" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#arrow)"/>
+</svg>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="900" viewBox="0 0 1700 900" role="img" aria-label="3단계 · 구간별 풀이와 내용 겹침 평가">
+<rect width="1700" height="900" fill="#ffffff"/>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#444444"/></marker></defs>
+<text x="60" y="66" fill="#111111" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="34" font-weight="700">3단계 · 구간별 풀이와 내용 겹침 평가</text>
+<text x="60" y="102" fill="#555555" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="17">참조와 후보가 같은 시험지를 각각 풀고, 정답 문항 ID 집합을 비교</text>
+<rect x="55" y="175" width="310" height="175" rx="18" fill="#ffffff" stroke="#444444" stroke-width="2"/>
+<text x="75" y="209" fill="#444444" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="14" font-weight="700">공통 입력</text>
+<text x="75" y="247" fill="#111111" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="22" font-weight="700">본편 추출 텍스트</text>
+<text x="75" y="281" fill="#555555" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="16" font-weight="400">참조·후보 원본 구간</text>
+<text x="75" y="308" fill="#555555" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="16" font-weight="400">고정 시험지 / 별도 정답표</text>
+<rect x="430" y="170" width="335" height="175" rx="18" fill="#ffffff" stroke="#444444" stroke-width="2"/>
+<text x="450" y="204" fill="#444444" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="14" font-weight="700">01  코드 · 참조</text>
+<text x="450" y="242" fill="#111111" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="22" font-weight="700">구간 내용 선택</text>
+<text x="450" y="276" fill="#555555" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="16" font-weight="400">참조의 원본 구간에 대응</text>
+<text x="450" y="303" fill="#555555" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="16" font-weight="400">근거 시각이 완전히 포함된 기록</text>
+<rect x="430" y="405" width="335" height="175" rx="18" fill="#ffffff" stroke="#444444" stroke-width="2"/>
+<text x="450" y="439" fill="#444444" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="14" font-weight="700">01  코드 · 후보</text>
+<text x="450" y="477" fill="#111111" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="22" font-weight="700">구간 내용 선택</text>
+<text x="450" y="511" fill="#555555" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="16" font-weight="400">후보의 원본 구간에 대응</text>
+<text x="450" y="538" fill="#555555" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="16" font-weight="400">쇼츠 재생 순서 유지</text>
+<rect x="825" y="170" width="335" height="175" rx="18" fill="#ffffff" stroke="#444444" stroke-width="2"/>
+<text x="845" y="204" fill="#444444" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="14" font-weight="700">02  AI · Terra medium</text>
+<text x="845" y="242" fill="#111111" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="22" font-weight="700">참조 시험지 풀이</text>
+<text x="845" y="276" fill="#555555" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="16" font-weight="400">참조 기록 + 공통 시험지</text>
+<text x="845" y="303" fill="#555555" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="16" font-weight="400">문항별 A–E 또는 U</text>
+<rect x="825" y="405" width="335" height="175" rx="18" fill="#ffffff" stroke="#444444" stroke-width="2"/>
+<text x="845" y="439" fill="#444444" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="14" font-weight="700">02  AI · Terra medium</text>
+<text x="845" y="477" fill="#111111" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="22" font-weight="700">후보 시험지 풀이</text>
+<text x="845" y="511" fill="#555555" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="16" font-weight="400">후보 기록 + 같은 시험지</text>
+<text x="845" y="538" fill="#555555" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="16" font-weight="400">문항별 A–E 또는 U</text>
+<rect x="1220" y="170" width="405" height="175" rx="18" fill="#ffffff" stroke="#444444" stroke-width="2"/>
+<text x="1240" y="204" fill="#444444" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="14" font-weight="700">03  코드</text>
+<text x="1240" y="242" fill="#111111" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="22" font-weight="700">참조 정답 집합  Sᵣ</text>
+<text x="1240" y="276" fill="#555555" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="16" font-weight="400">응답을 정답표와 대조</text>
+<text x="1240" y="303" fill="#555555" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="16" font-weight="400">맞힌 문항 ID만 모음</text>
+<rect x="1220" y="405" width="405" height="175" rx="18" fill="#ffffff" stroke="#444444" stroke-width="2"/>
+<text x="1240" y="439" fill="#444444" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="14" font-weight="700">03  코드</text>
+<text x="1240" y="477" fill="#111111" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="22" font-weight="700">후보 정답 집합  S𝒸</text>
+<text x="1240" y="511" fill="#555555" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="16" font-weight="400">응답을 정답표와 대조</text>
+<text x="1240" y="538" fill="#555555" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="16" font-weight="400">맞힌 문항 ID만 모음</text>
+<polyline points="365,265 430,265" fill="none" stroke="#444444" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#arrow)"/>
+<polyline points="365,290 395,290 395,495 430,495" fill="none" stroke="#444444" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#arrow)"/>
+<polyline points="765,257 825,257" fill="none" stroke="#444444" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#arrow)"/>
+<polyline points="765,492 825,492" fill="none" stroke="#444444" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#arrow)"/>
+<polyline points="1160,257 1220,257" fill="none" stroke="#444444" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#arrow)"/>
+<polyline points="1160,492 1220,492" fill="none" stroke="#444444" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#arrow)"/>
+<rect x="55" y="655" width="1570" height="160" rx="20" fill="#ffffff" stroke="#444444" stroke-width="2"/>
+<text x="80" y="690" fill="#444444" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="21" font-weight="700">04  코드 · 쌍별 비교와 집계</text>
+<text x="80" y="730" fill="#111111" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="24" font-weight="700">J(참조, 후보) = |Sᵣ ∩ S𝒸| / |Sᵣ ∪ S𝒸|</text>
+<text x="80" y="774" fill="#111111" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="19" font-weight="400">참조별 최고 후보 선택  →  본편 안에서 평균  →  본편별 점수 동일 가중 평균</text>
+<polyline points="1625,257 1650,257 1650,710 1625,710" fill="none" stroke="#444444" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#arrow)"/>
+<polyline points="1420,580 1420,655" fill="none" stroke="#444444" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#arrow)"/>
+</svg>
