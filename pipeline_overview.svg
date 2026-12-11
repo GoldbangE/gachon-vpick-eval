@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1390" viewBox="0 0 1200 1390" role="img" aria-label="VPICK 평가의 위에서 아래로 이어지는 전체 구조">
+<rect width="1200" height="1390" fill="#fff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#333"/></marker></defs>
+<g font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif">
+<text x="60" y="66" font-size="35" font-weight="700" fill="#111">VPICK 평가 구조</text>
+<text x="60" y="103" font-size="18" fill="#555">본편 공통 시험지와 쇼츠별 구간 기록을 결합해 내용 겹침 측정</text>
+<g fill="#fff" stroke="#333" stroke-width="2">
+<rect x="60" y="155" width="480" height="140" rx="15"/><rect x="660" y="155" width="480" height="140" rx="15"/>
+<rect x="60" y="365" width="480" height="130" rx="15"/><rect x="660" y="365" width="480" height="130" rx="15"/>
+<rect x="60" y="580" width="480" height="145" rx="15"/><rect x="660" y="580" width="480" height="145" rx="15"/>
+<rect x="300" y="815" width="600" height="120" rx="15"/>
+<rect x="300" y="1015" width="600" height="120" rx="15"/>
+<rect x="300" y="1215" width="600" height="120" rx="15"/>
+</g>
+<g fill="#555" font-size="17"><text x="84" y="190">0단계 · 사람 확인</text><text x="684" y="190">1단계 · AI + 사람</text><text x="84" y="398">0단계 출력</text><text x="684" y="398">1단계 출력</text><text x="84" y="614">2단계 · AI + 사람</text><text x="684" y="614">3단계 · 코드</text><text x="324" y="851">3단계 · AI</text><text x="324" y="1051">3단계 · 코드</text><text x="324" y="1251">3단계 · 코드 집계</text></g>
+<g fill="#111" font-size="23" font-weight="700"><text x="84" y="232">인간 참조·본편 매칭</text><text x="684" y="232">본편 화면·전사 분석</text><text x="84" y="442">참조 쇼츠의 원본 구간</text><text x="684" y="442">시간·출처별 본편 내용 JSON</text><text x="84" y="660">본편 공통 시험지 생성·검수</text><text x="684" y="660">쇼츠별 해당 구간 기록 조회</text><text x="324" y="895">참조·후보가 같은 시험지를 각각 풀이</text><text x="324" y="1095">쇼츠별 정답 문항 ID 집합 비교</text><text x="324" y="1295">참조별 최고 후보 → 본편·전체 평균</text></g>
+<g fill="#444" font-size="16"><text x="84" y="269">제작자 링크·양쪽 화면 대응 시각 확인</text><text x="684" y="269">인물·장면·내용·관계와 근거 정리</text><text x="84" y="476">확인된 원본 구간과 재생 순서</text><text x="684" y="476">시험지 생성과 구간 조회에 함께 사용</text><text x="84" y="699">질문·선택지와 별도 정답표</text><text x="684" y="699">참조 구간 + VPICK 후보 원본 구간</text><text x="324" y="920">각 쇼츠의 구간 기록만 보고 응답</text><text x="324" y="1120">쌍별 점수 = 교집합 크기 / 합집합 크기</text><text x="324" y="1320">모든 참조 × 후보 비교 후 집계</text></g>
+</g>
+<g fill="none" stroke="#333" stroke-width="3" marker-end="url(#a)">
+<path d="M300 295 V365"/><path d="M900 295 V365"/>
+<path d="M720 495 V525 H300 V580"/>
+<path d="M900 495 V580"/>
+<path d="M480 495 V545 H800 V580"/>
+<path d="M300 725 V770 H530 V815"/>
+<path d="M900 725 V770 H670 V815"/>
+<path d="M600 935 V1015"/><path d="M600 1135 V1215"/>
+</g>
+</svg>
