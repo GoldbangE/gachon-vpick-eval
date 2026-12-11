@@ -19,12 +19,12 @@
 <text x="450" y="511" fill="#555555" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="16" font-weight="400">후보의 원본 구간에 대응</text>
 <text x="450" y="538" fill="#555555" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="16" font-weight="400">쇼츠 재생 순서 유지</text>
 <rect x="825" y="170" width="335" height="175" rx="18" fill="#ffffff" stroke="#444444" stroke-width="2"/>
-<text x="845" y="204" fill="#444444" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="14" font-weight="700">02  AI · Terra medium</text>
+<text x="845" y="204" fill="#444444" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="14" font-weight="700">02  AI · 선택한 API 모델</text>
 <text x="845" y="242" fill="#111111" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="22" font-weight="700">참조 시험지 풀이</text>
 <text x="845" y="276" fill="#555555" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="16" font-weight="400">참조 기록 + 공통 시험지</text>
 <text x="845" y="303" fill="#555555" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="16" font-weight="400">문항별 A–E 또는 U</text>
 <rect x="825" y="405" width="335" height="175" rx="18" fill="#ffffff" stroke="#444444" stroke-width="2"/>
-<text x="845" y="439" fill="#444444" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="14" font-weight="700">02  AI · Terra medium</text>
+<text x="845" y="439" fill="#444444" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="14" font-weight="700">02  AI · 선택한 API 모델</text>
 <text x="845" y="477" fill="#111111" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="22" font-weight="700">후보 시험지 풀이</text>
 <text x="845" y="511" fill="#555555" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="16" font-weight="400">후보 기록 + 같은 시험지</text>
 <text x="845" y="538" fill="#555555" font-family="Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="16" font-weight="400">문항별 A–E 또는 U</text>
