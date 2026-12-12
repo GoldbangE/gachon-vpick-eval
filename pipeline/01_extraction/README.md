@@ -4,11 +4,66 @@
 
 [VideoJSON §3.1](https://arxiv.org/html/2611.28167v1)의 **영상을 먼저 시간별 JSON 기록으로 정리하고 이후 질문에 재사용하는 방식**을 참고했다. 우리 기록은 인물·장면·내용·관계를 구분하고, 화면 보강과 개별 검수의 판정을 함께 보존한다.
 
-## 목적과 입력
+## 실행 범위와 재현 한계
+
+[실행기](extract.py)는 입력한 로컬 본편 한 편을 처리한다. [실험 당시 지시문](PROMPTS.md)과 [출력 형식](extraction_schema.py)을 사용해 구간별 기록을 만들고 필요한 곳에서 사람이 판정할 수 있도록 초안과 검수표를 분리한다.
+
+**같은 영상을 사용해도 연구 당시와 다른 기록이 나올 수 있다.** 화면 자르기, 화자 식별, 전사와 자막의 충돌, 불명확한 동작에서 사람이 무엇을 수정·제외하고 근거 시각을 어디까지 인정하는지에 따라 2단계 문항과 3단계 점수도 달라진다. 원래 실험의 데이터셋과 개별 검수 판정은 공개하지 않는다. 새 실험에서는 입력 해시, 모델 설정, 초안과 사람 판정을 함께 보관한다.
+
+### 합성 영상으로 실행 확인
+
+저장소 루트에서 Python 3.11 이상과 FFmpeg로 실행한다. 최초 실행에는 새 출력 폴더를 지정한다. FFmpeg가 PATH에 없으면 `--ffmpeg`에 실행 파일 경로를 넣는다.
+
+```sh
+python pipeline/01_extraction/extract.py demo --out ../vpick-demo/extraction --source-dir ../vpick-demo/source
+python -m unittest discover -s pipeline/01_extraction -v
+```
+
+첫 명령은 12초짜리 색상 표지 영상을 생성하고 실제로 프레임을 추출한다. 모델 응답은 정해진 다섯 기록을 사용하며 API를 호출하지 않는다. 결과 `../vpick-demo/source/demo.json`에는 `synthetic: true`가 붙는다. 합성 실행은 모델의 시각 판독 정확도와 사람 검수 품질을 검증하지 않는다.
+
+### 로컬 본편 처리
+
+영상 파일과 선택한 전사를 외부 모델에 전송할 수 있는지 먼저 확인한다. 프레임 이미지, 시간 정보, 전사와 이전 인물 정보는 선택한 모델 서비스로 전송된다. API나 CLI 사용량이 발생할 수 있다. 작업 폴더와 결과물은 공개 저장소 밖에 둔다.
+
+1. 영상의 본편 ID와 원본 파일을 준비한다. FFmpeg와 ffprobe가 PATH에 없으면 `--ffmpeg`, `--ffprobe`로 지정한다. ffprobe가 없을 때에는 FFmpeg의 길이 표시값을 사용하므로 소수점 둘째 자리 이후에 오차가 생길 수 있다.
+2. 전사 방법은 아래 셋 중 하나를 사용한다. 전사 시각의 기준은 원본 영상 시작점이다.
+   - `--transcript`에 UTF-8 JSON 파일을 넣는다. 예를 들어 `{"T1":[0.5,1.8,"첫 발화"],"T2":[2.2,3.4,"다음 발화"]}`에서 첫 두 값은 초 단위 시작과 끝이다.
+   - 전사를 만들 때는 `python -m pip install faster-whisper`로 의존성을 설치하고 `--asr-model`에 로컬 모델 디렉터리를 넣는다. 옵션을 생략하면 로컬에 캐시된 `small`을 찾는다. 자동으로 모델을 내려받지 않는다.
+   - 무음 영상에는 `--no-speech`를 사용한다.
+3. 아래 예시의 `MODEL_ID`와 경로를 교체한다. `--backend api`는 `OPENAI_API_KEY` 환경 변수나 `--env-file`로 지정한 키 파일을 사용한다. 인증된 Codex CLI를 사용하려면 `--backend codex`로 바꾸고 `--env-file`을 생략한다.
+
+```sh
+python pipeline/01_extraction/extract.py extract --video-id clip --video ../vpick-private/clip.mp4 --transcript ../vpick-private/clip-transcript.json --out ../vpick-private/work/clip --model MODEL_ID --reasoning-effort medium --backend api --env-file ../vpick-private/.env
+```
+
+기본값은 긴 영상에 적응형 추출을 적용한다. `--one-fps`로 1fps를 유지할 수 있다. 원본 실험처럼 추가 화면 검토를 요청하려면 최초 실행에 `--followup`을 붙인다. 일반 확인은 2fps, 화면 간격 부족은 4fps로 주변 장면을 다시 뽑아 최대 변 960픽셀로 제공한다. 화면 부족 확인에는 동일 모델의 high 설정을 쓰며 `--gap-model`로 별도 모델을 선택할 수 있다. 추가 확인 결과는 사람의 검토를 위한 제안으로 남는다.
+
+### 사람이 검수할 지점
+
+`extract`가 끝나면 작업 폴더의 `draft.json`과 `review.json`을 연다. 프레임은 `frames/`, 시각 대응은 `frames.json`, 전사는 `transcript.json`, 모델별 응답은 `calls/`에 있다. 원본 영상과 이 자료를 대조해 **검수표의 각 항목**을 판정한다. 초안의 기록 ID, 원래 내용과 시각은 그대로 보존한다.
+
+| 검수표의 `decision` | 처리 |
+| --- | --- |
+| `auto` | 모호함이 없는 기록을 모델 초안대로 사용한다. 사람 검수로 집계하지 않는다. |
+| `pending` | 확인이 필요한 기록이다. 이 상태로는 내보낼 수 없다. |
+| `keep` | 원본을 확인하고 기존 기록을 유지한다. |
+| `revise` / `narrow` | 수정 문장이나 확인한 범위의 문장을 `replacement_content`에, 이유를 `note`에 적는다. 시각을 고칠 때는 `replacement_intervals`에 예를 들어 `[{"start_sec":1.1,"end_sec":1.8}]`을 넣는다. |
+| `auto_defer` | 사람의 판정 없이 보류하고 출제와 풀이에서 제외한다. 사람 검수로 집계하지 않는다. |
+| `defer` / `exclude` | 판정을 보류하거나 내용을 제외한다. 출력의 `content`는 `null`이 되며 출제와 풀이에서 빠진다. |
+
+후속 화면 확인이 있으면 `visual_suggestion`과 추가 프레임을 대조한다. 변경된 문장에는 원래 인용과 행위자·대상 추정이 다시 섞이지 않도록 이 필드를 비운다. `review.json`이 완성되면 모델 호출 없이 출력한다.
+
+```sh
+python pipeline/01_extraction/extract.py finalize --work ../vpick-private/work/clip --source-dir ../vpick-private/source
+```
+
+`../vpick-private/source/clip.json`을 [2단계 시험지 생성](../02_exam_generation/README.md)에 전달한다. 중단된 추출은 같은 설정과 작업 경로로 재실행하면 입력과 이미지 해시가 같은 완료 응답을 재사용한다. 검수표가 이미 있으면 새 추출 작업 폴더를 쓰고, 판정을 바꿔 내보낼 때는 별도 출력 폴더를 사용한다.
+
+## 연구 당시의 목적과 입력
 
 본편 영상에서 2단계의 시험지 생성과 3단계의 구간별 풀이에 사용할 내용 기록을 만든다. 입력은 원본 영상과 로컬 음성 전사다. 화면에는 원본 시각을 붙이고, 전사에는 발언 시각을 붙인다. 모델은 원음을 직접 입력받지 않고 프레임과 미검증 전사를 함께 본다.
 
-## 처리 순서
+## 연구 당시의 처리 순서
 
 | 순서 | 담당·입력 | 처리와 산출 |
 | --- | --- | --- |
@@ -33,4 +88,6 @@
 
 추출·화면 추가 확인에 사용한 정적 지시문은 [PROMPTS.md](PROMPTS.md)에 모았다. 모델·추론 수준·입력·프롬프트·스키마가 같은 요청의 완료 응답을 재사용하고, 호출별 응답과 사용량을 기록한다.
 
-최종 결과는 본편별 JSON이다. `records.content`에는 사용할 내용 문장, `source`에는 원래 내용·근거·시각, `verification`에는 불확실성과 채택·제외·범위 제한의 판정이 담긴다. `persons`, `scenes`, `relations`도 함께 보존한다. 이 출력을 [2단계 시험지 생성](../02_exam_generation/README.md)에 전달한다.
+최종 결과는 본편별 JSON이다. `records.content`에는 사용할 내용 문장, `source`에는 근거 ID·출처 종류·시각, `verification`에는 불확실성과 채택·제외·범위 제한의 판정이 담긴다. `persons`, `scenes`, `relations`도 함께 보존한다. 이 출력을 [2단계 시험지 생성](../02_exam_generation/README.md)에 전달한다.
+
+직접 자료를 준비할 때는 [본편별 JSON 예시와 ID 연결 절차](../../DATASET.md)를 참고한다. 공개 실행기는 당시의 배치 처리와 개별 검수 절차를 한 편 단위로 적용할 수 있도록 구성했다.

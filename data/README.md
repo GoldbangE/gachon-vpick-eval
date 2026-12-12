@@ -70,6 +70,8 @@ print(*db.execute("SELECT segment_no, short_segment_url, longform_segment_url FR
 
 참조 SQL에는 영상 링크와 그 안의 유튜브 영상 ID, 내부 표본·구간 번호, 검수한 대응 시각을 담았다. SQL로 재현하는 단계는 검수한 시각에서 출발하는 병합이다. 최초 화면 판정을 다시 검토하려면 양쪽 영상을 볼 수 있어야 한다. 화면 매칭률 91.46%를 검산하려면 같은 쇼츠 파일의 실제 재생 길이도 필요하다. 묶음에는 세부 구간 사이의 공백이 들어갈 수 있어, 매칭 시간은 병합 전 쇼츠 구간을 실제 길이 안으로 자른 뒤 겹치는 시간을 한 번만 센다.
 
+평가에 사용할 때는 [데이터셋 구축 안내](../DATASET.md)에 따라 참조 연결과 병합 전 세부 구간을 CSV로 내보낸다. SQL에는 본편의 내용 기록이나 시험 문항이 들어 있지 않다.
+
 ## 생성기가 고른 구간
 
 [자체 생성기](../generator/README.md)는 본편 88편을 버전 4개로 각 3회 처리했다. [generator_segments.sql](generator_segments.sql)의 한 행은 한 회차에서 특정 순위로 선택된 구간이다. **8,173건** 중 같은 본편의 시작과 끝이 모두 같은 구간을 한 번만 세면 **1,428개**다. v4 1회차의 682건은 전체에 포함된다. 참조 본편 89편 중 1편은 장면이 모두 임시 장면이라 생성 대상에서 빠졌다.
@@ -135,3 +137,5 @@ with out.open("x", encoding="utf-8", newline="") as stream:
 ```
 
 한 회차만 평가하려면 위 쿼리의 `ORDER BY` 앞에 `WHERE version = 'v4' AND repeat = 1`처럼 조건을 넣고 저장 파일 이름을 바꾼다. 생성기 SQL에는 본편 ID, 버전, 회차, 순위, 구간 시각만 저장한다. 영상·장면 원문·대사·채점 사유와 VPICK 서비스의 별도 후보 결과는 포함하지 않는다.
+
+[3단계 평가](../pipeline/03_evaluation/README.md)에서 전체 CSV는 `--generator-csv`로 전달하고, 순위가 있는 VPICK 후보는 `--candidate-csv`로 별도 지정한다. 자체 생성기만 단독 평가할 때는 한 버전·한 회차의 CSV를 `--candidate-csv`에 전달한다.

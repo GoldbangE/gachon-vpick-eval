@@ -1,5 +1,57 @@
 # 2. 본편 공통 시험지 생성
 
+**사람의 검수에 따라 원 실험과 다른 결과가 나올 수 있다.** 같은 영상을 써도 1단계의 발언·근거 시각 보정, 2단계의 질문과 정답 수정, 문항 유지·제외 판단이 달라지면 최종 문항 ID와 수, 채점 범위와 점수가 달라진다. 여기서는 검수 절차와 선별 규칙을 재현한다. 원 실험의 개인별 판단 기록과 실제 시험지는 공개하지 않는다.
+
+[실행기](generate.py) · [출력 형식과 근거 연결](exam_spec.py) · [프롬프트](PROMPTS.md) · [전체 데이터셋 구축 안내](../../DATASET.md)
+
+## 합성 자료로 실행하기
+
+저장소 루트에서 Python 3.11 이상과 FFmpeg를 사용한다. 첫 명령이 [1단계](../01_extraction/README.md)의 합성 영상과 모의 기록을 만든다. 결과가 있는 경로를 덮어쓰지 않도록 새 폴더를 쓴다.
+
+```sh
+python pipeline/01_extraction/extract.py demo --out ../vpick-demo/extract --source-dir ../vpick-demo/source
+python pipeline/02_exam_generation/generate.py --source ../vpick-demo/source/demo.json --work ../vpick-demo/question_work/demo --out ../vpick-demo/drafts --mock
+python pipeline/03_evaluation/dataset.py exam --drafts ../vpick-demo/drafts --out ../vpick-demo/exam --finalize
+python -m unittest discover -s pipeline/02_exam_generation -v
+```
+
+모의 문항 5개에서 무자료로 맞힌 1개를 제외하면 4개가 남는다. `--mock`은 1단계의 합성 표지 영상으로 만든 입력만 받는다. API나 모델을 호출하지 않으므로 이 결과는 입출력과 선별 규칙을 확인하는 용도다.
+
+## 직접 준비한 본편으로 실행하기
+
+본편별로 [1단계 최종 기록](../01_extraction/README.md) 한 파일을 지정한다. 파일명과 `video_id`는 일치해야 한다. 아래 예시의 `VIDEO_ID`, `MODEL_ID`, 폴더 경로를 실제 값으로 바꾼다. **1단계와 2단계는 서로 다른 형식의 `review.json`을 사용한다.** 1단계의 추출 작업 폴더와 분리해 2단계의 `--work`를 본편별 `question_work/VIDEO_ID`로 지정한다. 같은 시험지 묶음의 초안은 한 `--out`에 모은다. 준비 과정에서 원문과 정답이 로컬에 저장되므로 두 경로를 저장소 밖에 둔다.
+
+```sh
+python pipeline/02_exam_generation/generate.py --source ../vpick-private/source/VIDEO_ID.json --work ../vpick-private/question_work/VIDEO_ID --out ../vpick-private/drafts --model MODEL_ID --backend api --env-file ../vpick-private/.env --max-new-calls 1
+```
+
+실제 실행은 본편 추출 텍스트와 문항을 선택한 모델 서비스로 전송하며 사용량이 발생한다. 허용된 입력만 사용한다. API는 `OPENAI_API_KEY` 환경 변수 또는 `--env-file`을 사용한다. 로그인한 Codex CLI를 사용할 때는 `--backend codex`로 바꾸고 `--env-file`을 뺀다.
+
+- `--model`은 출제와 오답 생성에 사용한다. `--screen-model`은 무자료·자료 제공 풀이와 의미 비교, `--review-model`은 내용 검토와 분리 제안 검사에 사용한다. 생략하면 각각 `--model`을 쓴다.
+- [공개 요리 예제](../../README.md)는 처음부터 끝까지 본편 전체를 처리하고, 생성 문항 전부를 검사한다. 검수 보류와 객관식 선별에서 제외한 문항은 평가에 쓰지 않는다. 예제에 `--defer-uncertain`을 지정하면 이 단계에 `--drop-pending`을 전달한다. 수정하거나 사유를 적지 않은 보류 문항만 자동 제외하고 검수표에 이유를 남긴다. 사람의 검수로 집계하지 않는다.
+- `--max-new-calls 1`은 최초 출제 요청까지 확인하기 위한 설정이다. 호출 상한에 도달하면 종료 코드 2와 `call_limit`이 출력된다. 같은 명령에서 상한을 높이거나 제거하면 저장된 검증 성공 응답을 재사용해 이어간다. `--max-questions 2`는 본편 전체로 출제한 뒤 앞 2개만 후속 검사하므로 소규모 점검 때 별도 폴더에서 사용한다.
+- `--work/manifest.json`은 입력·모델·검수 설정을 고정한다. `generated.json`에는 원래 질문과 근거, 보류·자체 제외 이력이 남는다. 검사를 끝내면 `--out/VIDEO_ID.json`에 객관식 초안과 두 조건의 답을 쓴다. 설정이나 원본이 달라지면 새 작업 폴더와 출력 경로를 사용한다.
+
+### 사람이 검수하고 재개하기
+
+서술형 무자료 답이 정답과 일치하거나 판정이 불확실한 경우, AI가 내용 검토·분리·배경 제외를 제안한 경우에는 사람의 결정을 기다린다. 처음부터 `--review-all`을 지정하면 모든 문항을 검수할 수 있다.
+
+1. 종료 코드가 2이고 `reason`에 `review.json`이 표시되면 작업 폴더의 해당 파일을 연다. `checks`의 검토 사유와 `times`의 본편 시각을 원본과 대조한다. AI의 분리 제안은 자동으로 자식 문항을 만들지 않는다.
+2. `pending`인 `action`을 아래 표대로 바꾸고 `reason`에 판정 이유를 기록한다. `auto`는 사람 확인이 필요하다고 분류되지 않은 문항이다. ID, 버전, 검사 기록, 시각과 목록 구성은 그대로 둔다.
+3. 저장 후 같은 명령으로 재개한다. 수정 문항은 다시 검사하고 `review-2.json` 등 다음 파일에서 승인받는다. 미결 문항이 남아 있으면 시험지 초안을 내보내지 않는다.
+
+| `action` | 적용 방식 |
+| --- | --- |
+| `keep` | 현재 질문·정답·근거를 확인한 뒤 그대로 채택 |
+| `edit` | `question`, `answer`, `evidence` 중 필요한 부분 수정. 인용문은 지정한 기록의 해당 필드에 연속해서 등장해야 한다. |
+| `drop` | 내용은 보존하고 출제 대상에서 제외 |
+
+사람 검수가 끝나면 [선별 도구](../03_evaluation/dataset.py)가 사용할 초안을 확인한다. `--finalize`는 해당 데이터셋을 평가에 쓰겠다는 표시다. `human_review_complete`는 질문 단계에서 사람이 채택한 개별 문항에만 표시하며 모든 선택지의 정확성을 보증하지 않는다.
+
+```sh
+python pipeline/03_evaluation/dataset.py exam --drafts ../vpick-private/drafts --out ../vpick-private/exam --finalize
+```
+
 ![본편 정보에서 공통 시험지와 정답표를 만드는 2단계 파이프라인](pipeline.svg)
 
 도식은 [CapQuiz의 문항 생성·선별·인간 검증 구성](https://openreview.net/pdf/4bf1eda0e13e3df271214eced6a14053054678fd.pdf#page=4)을 참고해 우리 처리 순서와 역할에 맞게 그렸다.
@@ -10,7 +62,7 @@
 
 질문은 관찰·발언 등 확인 가능한 내용을 묻는다. 중요도·재미·제작 의도를 모델이 정해 시험지의 정답으로 삼지 않는다. 서로 다른 시각의 실제 반복은 보존할 수 있지만, 같은 내용의 단순 표현 중복은 피한다.
 
-## 처리 순서
+## 원 실험의 처리 순서
 
 | 순서 | 담당·호출 | 입력 → 산출 | 확인할 점 |
 | --- | --- | --- | --- |
@@ -44,10 +96,12 @@ AI는 변경 없이 통과, 사람 검토, 분리 제안, 배경 제외 후보�
 
 모델 호출마다 지시문·동적 입력·출력 형식을 구분한다. 무자료 풀이에는 질문과 답변 형식만, 객관식 자료 제공 풀이에는 같은 질문·선택지와 관련 본편 추출 묶음만 보낸다. 각 응답의 선택지는 생성된 정답표와 **호출 후 코드에서** 대조한다. 모델의 근거 설명은 검토 자료로 저장한다.
 
-독립 풀이 호출의 성공 응답은 요청의 모델·추론 수준·지시문·입력·출력 형식이 일치할 때만 재사용한다. 실제 캐시 적중 여부와 사용량을 기록한다. 형식 오류나 호출 실패는 오답 또는 판단 불가로 채점하지 않는다.
+독립 풀이 호출의 성공 응답은 요청의 모델·추론 수준·지시문·입력·출력 형식이 일치할 때만 재사용한다. 공개 실행기의 `new_calls`는 이번 실행에서 시작한 새 요청 수다. 형식 오류나 호출 실패는 오답 또는 판단 불가로 채점하지 않는다.
 
 ## 산출과 해석
 
 평가 단계에서 사용하는 것은 본편별로 고정한 시험지와 생성된 정답표다. 정답표는 풀이 모델에 제공하지 않는다. 실제 문항·정답·원문 인용은 이 공개 작성본에 포함하지 않았다. 자료 없이 풀리는 문항과 자료를 제공해도 풀리지 않는 문항은 **자료 의존성 검사**에서 제외한다.
 
 시험지 출제와 검증 절차를 설계할 때 [CapQuiz](https://arxiv.org/html/2609.09973v1)의 무자료 풀이·인간 검증과 [TIFA](https://openaccess.thecvf.com/content/ICCV2023/papers/Hu_TIFA_Accurate_and_Interpretable_Text-to-Image_Faithfulness_Evaluation_with_Question_Answering_ICCV_2023_paper.pdf)의 별도 QA 모델 검사를 참고했다.
+
+두 조건의 풀이 결과를 준비한 뒤에는 [시험지 선별 도구](../03_evaluation/dataset.py)를 사용한다. [입력 형식과 실행 순서](../../DATASET.md)에 따라 문항 ID와 출제 근거 기록 ID를 함께 보존한다. 이 연결이 3단계의 쌍별 문항 범위와 하이브리드 점수에 쓰인다.

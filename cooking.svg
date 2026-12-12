@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 602" width="1120" height="602" role="img" aria-labelledby="title desc">
+  <title id="title">55.82초 조리 영상에서 두 개의 20초 편집본으로</title>
+  <desc id="desc">원본 전체의 프레임 57장에서 기록 13개를 추출해 1개를 보류했다. 남은 12개에서 문항 17개를 출제하고 13개를 객관식으로 검사했다. 참조와 후보는 12~18초와 42~44초가 겹친다. 속을 얹는 동작의 근거만 두 편 모두에 온전히 남는다.</desc>
+  <defs>
+    <style>
+      text{font:21px "Malgun Gothic","Apple SD Gothic Neo","Noto Sans CJK KR",sans-serif;fill:#142e3f}
+      .hd{font-weight:700;font-size:23px}
+      .stat{font-size:30px;font-weight:700;fill:#fff}
+      .sub{font-size:18px;fill:#c2dae4}
+      .small{font-size:18px;fill:#506679}
+      .blue{fill:#2459a5;font-weight:700}
+      .orange{fill:#a14413;font-weight:700}
+      .mint{fill:#007057;font-weight:700}
+      .on{fill:white;font-size:18px;font-weight:700}
+    </style>
+  </defs>
+  <rect width="1120" height="602" rx="18" fill="#f5f8fa"/>
+  <path d="M18 0 H1102 Q1120 0 1120 18 V112 H0 V18 Q0 0 18 0" fill="#112e41"/>
+  <g text-anchor="middle">
+    <text x="110" y="48" class="stat">55.82초</text><text x="110" y="84" class="sub">원본 전체</text>
+    <text x="335" y="48" class="stat">57장</text><text x="335" y="84" class="sub">추출 프레임</text>
+    <text x="560" y="48" class="stat">12개</text><text x="560" y="84" class="sub">13개 기록 중 1개 보류</text>
+    <text x="785" y="48" class="stat">17개</text><text x="785" y="84" class="sub">전체 문항 검사</text>
+    <text x="1010" y="48" class="stat" style="fill:#88e6c6">13개</text><text x="1010" y="84" class="sub">객관식 전환</text>
+  </g>
+  <path d="M216 44l10 10-10 10m225-20 10 10-10 10m225-20 10 10-10 10m225-20 10 10-10 10" fill="none" stroke="#8caaba" stroke-width="3"/>
+  <text x="36" y="162" class="hd">원본에서 잘라낸 두 편집본</text>
+  <text x="1070" y="162" text-anchor="end" class="small">각 20초  ·  겹치는 시간 8초  ·  합집합 32초</text>
+  <g class="small" text-anchor="middle">
+    <text x="176" y="204" class="small">0초</text>
+    <text x="336" y="204" class="small">10초</text>
+    <text x="496" y="204" class="small">20초</text>
+    <text x="656" y="204" class="small">30초</text>
+    <text x="816" y="204" class="small">40초</text>
+    <text x="976" y="204" class="small">50초</text>
+    <text x="1069.12" y="204" class="small">55.82초</text>
+  </g>
+  <path d="M176 243H1069M176 307H1069" stroke="#e3ebf0" stroke-width="38"/>
+  <rect x="368" y="215" width="96" height="122" fill="#b3e7d5"/>
+  <rect x="848" y="215" width="32" height="122" fill="#b3e7d5"/>
+  <text x="36" y="251" class="blue">참조</text>
+  <text x="36" y="315" class="orange">후보</text>
+  <g fill="#2d62af">
+    <rect x="288" y="224" width="176" height="38" rx="6"/>
+    <rect x="736" y="224" width="144" height="38" rx="6"/>
+  </g>
+  <g fill="#b94e16">
+    <rect x="368" y="288" width="160" height="38" rx="6"/>
+    <rect x="848" y="288" width="160" height="38" rx="6"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="376" y="250" class="on">7~18초</text><text x="808" y="250" class="on">35~44초</text>
+    <text x="448" y="314" class="on">12~22초</text><text x="928" y="314" class="on">42~52초</text>
+    <text x="416" y="361" class="mint">12~18초 공통</text>
+    <text x="864" y="361" class="mint">42~44초 공통</text>
+  </g>
+  <path d="M36 389h1048" stroke="#cddbe1"/>
+  <text x="36" y="432" class="hd">각 편집본에 근거가 온전히 남은 기록</text>
+  <rect x="36" y="455" width="334" height="120" rx="10" fill="#e3ecfb"/>
+  <rect x="393" y="455" width="334" height="120" rx="10" fill="#d9f2e9"/>
+  <rect x="750" y="455" width="334" height="120" rx="10" fill="#fceadb"/>
+  <g text-anchor="middle">
+    <text x="203" y="489" class="blue">참조에만 남음</text>
+    <text x="203" y="527">국자로 흰 반죽 붓기</text><text x="203" y="557">주걱으로 시트 접어 모으기</text>
+    <text x="560" y="489" class="mint">두 편 모두에 남음</text>
+    <text x="560" y="527">숟가락으로 갈색 속 얹기</text><text x="560" y="557" class="small">근거 12.012~17.017초</text>
+    <text x="917" y="489" class="orange">후보에만 남음</text>
+    <text x="917" y="527">속이 여러 곳에 놓인 모습</text><text x="917" y="557">완성 접시와 옅은 갈색 액체</text>
+  </g>
+</svg>

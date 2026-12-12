@@ -1,4 +1,4 @@
-"""Run a frozen common exam for each short and score reference overlap.
+"""Evaluate pairwise time, information and hybrid overlap on private inputs.
 
 Input files are private and passed by path. This module contains no dataset.
 """
@@ -7,12 +7,16 @@ from __future__ import annotations
 import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from hashlib import sha256
-from http.client import HTTPSConnection
 import json
-import os
+import sys
 from pathlib import Path
 import re
 import time
+
+from metrics import aggregate, score_video
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from model_api import api_key, request_with_metadata
 
 
 PROMPT = """다음 short_material은 평가할 쇼츠 구간에 대응하는 내용 기록이다.
@@ -65,10 +69,11 @@ def exam_for_model(exam: list[dict]) -> list[dict]:
     public = []
     for item in exam:
         qid = safe_id(item["id"])
-        if item["correct_option"] not in "ABCDE":
+        if item["correct_option"] not in tuple("ABCDE"):
             raise ValueError(f"Invalid answer key: {qid}")
         options = item["options"]
-        if not isinstance(options, dict) or set(options) != set("ABCDE"):
+        if (not isinstance(options, dict) or set(options) != set("ABCDE")
+                or not all(isinstance(s, str) and s.strip() for s in options.values())):
             raise ValueError(f"Five options required: {qid}")
         if not isinstance(item["question"], str) or not item["question"].strip():
             raise ValueError(f"Empty question: {qid}")
@@ -90,7 +95,7 @@ def validate_answers(value: dict, exam: list[dict], record_count: int) -> list[d
     for row in rows:
         if set(row) != {"id", "selected", "evidence_record_numbers"}:
             raise ValueError("Unexpected answer fields")
-        if row["selected"] not in "ABCDEU":
+        if row["selected"] not in tuple("ABCDEU"):
             raise ValueError("Invalid selected option")
         numbers = row["evidence_record_numbers"]
         if not isinstance(numbers, list) or any(type(n) is not int or n < 1 or n > record_count for n in numbers):
@@ -98,60 +103,22 @@ def validate_answers(value: dict, exam: list[dict], record_count: int) -> list[d
     return rows
 
 
-def api_key(env_file: Path | None) -> str:
-    key = os.environ.get("OPENAI_API_KEY", "").strip()
-    if not key and env_file is not None:
-        for line in env_file.read_text(encoding="utf-8-sig").splitlines():
-            match = re.fullmatch(r"\s*(?:export\s+)?OPENAI_API_KEY\s*=\s*(?:\"([^\"]+)\"|'([^']+)'|([^#\s]+))\s*(?:#.*)?", line)
-            if match:
-                key = next(part for part in match.groups() if part is not None)
-                break
-    if not key:
-        raise ValueError("Set OPENAI_API_KEY or pass --env-file")
-    return key
-
-
 def call_api(payload: dict, model: str, effort: str, key: str, timeout: int) -> tuple[dict, dict]:
-    request = {"model": model, "instructions": PROMPT,
-               "input": [{"role": "user", "content": [{"type": "input_text",
-                   "text": json.dumps(payload, ensure_ascii=False)}]}],
-               "store": False, "reasoning": {"effort": effort},
-               "text": {"format": {"type": "json_schema", "name": "short_exam_answers",
-                                   "strict": True, "schema": RESPONSE_SCHEMA}}}
-    connection = HTTPSConnection("api.openai.com", timeout=timeout)
-    try:
-        connection.request("POST", "/v1/responses", body=json.dumps(request).encode("utf-8"),
-                           headers={"Content-Type": "application/json", "Authorization": "Bearer " + key})
-        response = connection.getresponse()
-        body = response.read()
-        if response.status != 200:
-            # API error bodies can echo input or credentials; do not print them.
-            try:
-                error = json.loads(body).get("error", {})
-                code = error.get("code") or error.get("type")
-            except (ValueError, UnicodeError, AttributeError):
-                code = None
-            safe = code if isinstance(code, str) and SAFE_ID.fullmatch(code) else "unknown"
-            raise RuntimeError(f"API HTTP {response.status} ({safe})")
-        data = json.loads(body)
-    finally:
-        connection.close()
-    if data.get("status") != "completed":
-        raise RuntimeError(f"API response status: {data.get('status')}")
-    messages = [part for part in data.get("output", []) if part.get("type") == "message"]
-    if not messages or any(part.get("type") == "refusal" for part in messages[-1].get("content", [])):
-        raise RuntimeError("No answer or model refusal")
-    output_text = "".join(part["text"] for part in messages[-1]["content"]
-                          if part.get("type") == "output_text")
-    return json.loads(output_text), {"response_id": data.get("id"),
-                                     "returned_model": data.get("model"), "usage": data.get("usage")}
+    return request_with_metadata(model=model, effort=effort, instructions=PROMPT, payload=payload,
+                                 schema=RESPONSE_SCHEMA, key=key, timeout=timeout,
+                                 name="short_exam_answers")
 
 
-def load_plan(input_root: Path, out: Path, model: str, effort: str) -> dict:
+def load_plan(input_root: Path, out: Path, model: str, effort: str, backend="api") -> dict:
+    if backend not in ("api", "codex"):
+        raise ValueError("Unsupported model backend")
     manifest_path = input_root / "manifest.json"
     manifest = read_json(manifest_path)
     if manifest.get("dataset_status") != "final_for_evaluation":
         raise ValueError("Prepared dataset is not marked final_for_evaluation")
+    if manifest.get("protocol") not in ("prepared_common_exam_v1", "prepared_pair_union_v2"):
+        raise ValueError("Unknown preparation protocol")
+    union = manifest["protocol"] == "prepared_pair_union_v2"
     groups = []
     seen_shorts = set()
     for group in manifest["groups"]:
@@ -160,6 +127,11 @@ def load_plan(input_root: Path, out: Path, model: str, effort: str) -> dict:
         exam = read_json(exam_path)
         exam_for_model(exam)
         shorts = []
+        if union:
+            ref_ids = {q for s in group["shorts"] if s["kind"] == "reference" for q in s["eligible_ids"]}
+            exam_ids = {q["id"] for q in exam}
+            if not all(q["support_sec"] for q in exam):
+                raise ValueError("Missing evidence times")
         for item in group["shorts"]:
             short_id = safe_id(item["short_id"])
             if short_id in seen_shorts:
@@ -170,10 +142,23 @@ def load_plan(input_root: Path, out: Path, model: str, effort: str) -> dict:
             material = read_json(input_root / "inputs" / f"{short_id}.json")
             if not isinstance(material.get("records"), list):
                 raise ValueError(f"Invalid records: {short_id}")
-            shorts.append({"short_id": short_id, "kind": item["kind"],
-                           "input_sha256": digest(material), "record_count": len(material["records"])})
-        groups.append({"video_id": video_id, "exam_sha256": digest(exam),
-                       "question_count": len(exam), "shorts": shorts})
+            short = {"short_id": short_id, "kind": item["kind"],
+                     "input_sha256": digest(material), "record_count": len(material["records"])}
+            if union:
+                own = set(item["eligible_ids"])
+                if not own <= exam_ids or not item["segments_sec"]:
+                    raise ValueError(f"Invalid question linkage or time span: {short_id}")
+                # Reference answers cover the full exam. Candidates solve once across references.
+                requested = exam_ids if item["kind"] == "reference" else own | ref_ids
+                short.update(segments_sec=item["segments_sec"], eligible_ids=sorted(own),
+                             question_ids=[q["id"] for q in exam if q["id"] in requested]
+                             if short["record_count"] else [])
+            shorts.append(short)
+        frozen = {"video_id": video_id, "exam_sha256": digest(exam),
+                  "question_count": len(exam), "shorts": shorts}
+        if union:
+            frozen["rounds"] = group["rounds"]
+        groups.append(frozen)
     if len({g["video_id"] for g in groups}) != len(groups):
         raise ValueError("Duplicate longform IDs")
     plan = {"protocol": "common_exam_api_v1", "input_root": str(input_root.resolve()),
@@ -181,6 +166,12 @@ def load_plan(input_root: Path, out: Path, model: str, effort: str) -> dict:
             "prompt_sha256": sha256(PROMPT.encode("utf-8")).hexdigest(),
             "schema_sha256": digest(RESPONSE_SCHEMA), "groups": groups,
             "planned_calls": sum(s["record_count"] > 0 for g in groups for s in g["shorts"])}
+    if union:
+        plan.update(protocol="pair_union_v2", ranked=manifest["ranked"], excluded=manifest["excluded"],
+                    planned_calls=sum(bool(s["question_ids"]) for g in groups for s in g["shorts"]))
+    # Older API plans had no backend field. Preserve their exact cache identity.
+    if backend != "api":
+        plan["backend"] = backend
     path = out / "plan.json"
     if path.exists() and read_json(path) != plan:
         raise ValueError("Existing output has a different frozen plan; use a new --out")
@@ -189,14 +180,24 @@ def load_plan(input_root: Path, out: Path, model: str, effort: str) -> dict:
     return plan
 
 
-def request_fingerprint(exam: list[dict], material: dict, model: str, effort: str) -> str:
+def request_fingerprint(exam: list[dict], material: dict, model: str, effort: str, backend="api") -> str:
     payload = {"short_material": material, "exam": exam_for_model(exam)}
-    return digest({"model": model, "effort": effort, "prompt": PROMPT,
-                   "schema": RESPONSE_SCHEMA, "payload": payload})
+    request = {"model": model, "effort": effort, "prompt": PROMPT,
+               "schema": RESPONSE_SCHEMA, "payload": payload}
+    if backend != "api":
+        request["backend"] = backend
+    return digest(request)
+
+
+def requested_exam(exam, short):
+    if "question_ids" not in short:
+        return exam
+    ids = set(short["question_ids"])
+    return [q for q in exam if q["id"] in ids]
 
 
 def run_short(input_root: Path, out: Path, group: dict, short: dict,
-              model: str, effort: str, key: str, timeout: int) -> str:
+              model: str, effort: str, key: str, timeout: int, backend="api") -> str:
     video_id, short_id = group["video_id"], short["short_id"]
     exam = read_json(input_root / "exams" / f"{video_id}.json")
     material = read_json(input_root / "inputs" / f"{short_id}.json")
@@ -204,8 +205,11 @@ def run_short(input_root: Path, out: Path, group: dict, short: dict,
         raise ValueError(f"Frozen input changed: {video_id}/{short_id}")
     if not material["records"]:
         return "empty_input"
+    exam = requested_exam(exam, short)
+    if not exam:
+        return "no_linked_questions"
     payload = {"short_material": material, "exam": exam_for_model(exam)}
-    request_hash = request_fingerprint(exam, material, model, effort)
+    request_hash = request_fingerprint(exam, material, model, effort, backend)
     path = out / "responses" / video_id / f"{short_id}.json"
     if path.exists():
         saved = read_json(path)
@@ -213,19 +217,25 @@ def run_short(input_root: Path, out: Path, group: dict, short: dict,
             raise ValueError(f"Saved answer belongs to another request: {video_id}/{short_id}")
         validate_answers({"answers": saved["answers"]}, exam, len(material["records"]))
         return "cached"
-    result, meta = call_api(payload, model, effort, key, timeout)
+    if backend == "api":
+        result, meta = call_api(payload, model, effort, key, timeout)
+    else:
+        result, meta = request_with_metadata(backend=backend, model=model, effort=effort,
+                                             instructions=PROMPT, payload=payload,
+                                             schema=RESPONSE_SCHEMA, timeout=timeout)
     rows = validate_answers(result, exam, len(material["records"]))
     warnings = [row["id"] for row in rows if (row["selected"] == "U") !=
                 (not row["evidence_record_numbers"])]
     write_json(path, {"video_id": video_id, "short_id": short_id,
                       "request_sha256": request_hash, "exam_sha256": group["exam_sha256"],
                       "input_sha256": short["input_sha256"], "model": model,
-                      "reasoning_effort": effort, "api": meta,
+                      "reasoning_effort": effort, "backend": backend, "api": meta,
                       "evidence_warnings": warnings, "answers": rows})
     return "completed"
 
 
 def pair_score(a: set[str], b: set[str]) -> dict:
+    """Legacy full-exam scoring only. The default protocol uses metrics.pair_metrics."""
     union = a | b
     return {"intersection": len(a & b), "union": len(union),
             "score": len(a & b) / len(union) if union else None}
@@ -250,7 +260,7 @@ def score_matches(refs: list[str], candidates: list[str], sets: dict[str, set[st
     return pairs, best, mean
 
 
-def score_group(input_root: Path, out: Path, group: dict, model: str, effort: str) -> dict:
+def score_group(input_root: Path, out: Path, group: dict, model: str, effort: str, backend="api") -> dict:
     exam = read_json(input_root / "exams" / f"{group['video_id']}.json")
     if digest(exam) != group["exam_sha256"]:
         raise ValueError("Frozen exam changed")
@@ -260,6 +270,12 @@ def score_group(input_root: Path, out: Path, group: dict, model: str, effort: st
     for short in group["shorts"]:
         short_id = short["short_id"]
         path = out / "responses" / group["video_id"] / f"{short_id}.json"
+        if short.get("question_ids") == []:
+            sets[short_id] = set()
+            counts[short_id] = {"correct": 0, "unknown": 0, "concrete_not_key": 0,
+                                "evidence_warnings": 0, "questions": 0,
+                                "skipped": "empty_input" if not short["record_count"] else "no_linked_questions"}
+            continue
         if not short["record_count"] or not path.exists():
             missing.append({"short_id": short_id,
                             "reason": "empty_input" if not short["record_count"] else "missing_response"})
@@ -268,10 +284,15 @@ def score_group(input_root: Path, out: Path, group: dict, model: str, effort: st
         if response["exam_sha256"] != group["exam_sha256"] or response["input_sha256"] != short["input_sha256"]:
             raise ValueError(f"Changed scored input: {short_id}")
         material = read_json(input_root / "inputs" / f"{short_id}.json")
+        subset = requested_exam(exam, short)
+        if (digest(material) != short["input_sha256"] or response.get("short_id") != short_id
+                or response.get("video_id") != group["video_id"]):
+            raise ValueError(f"Response or material ID mismatch: {short_id}")
         if (response.get("model") != model or response.get("reasoning_effort") != effort
-                or response.get("request_sha256") != request_fingerprint(exam, material, model, effort)):
+                or response.get("backend", "api") != backend
+                or response.get("request_sha256") != request_fingerprint(subset, material, model, effort, backend)):
             raise ValueError(f"Saved response belongs to another model or request: {short_id}")
-        rows = validate_answers({"answers": response["answers"]}, exam, short["record_count"])
+        rows = validate_answers({"answers": response["answers"]}, subset, short["record_count"])
         correct = {row["id"] for row in rows if row["selected"] == keys[row["id"]]}
         sets[short_id] = correct
         counts[short_id] = {"correct": len(correct),
@@ -280,6 +301,14 @@ def score_group(input_root: Path, out: Path, group: dict, model: str, effort: st
                             "evidence_warnings": len(response.get("evidence_warnings", []))}
     refs = [s["short_id"] for s in group["shorts"] if s["kind"] == "reference"]
     candidates = [s["short_id"] for s in group["shorts"] if s["kind"] == "candidate"]
+    if "rounds" in group:
+        result = {"video_id": group["video_id"], "status": "incomplete" if missing else "complete",
+                  "reference_count": len(refs), "candidate_count": len(candidates),
+                  "missing": missing, "short_answer_counts": counts}
+        if not missing:
+            support = {q["id"]: q["support_sec"] for q in exam}
+            result.update(score_video(group, sets, support))
+        return result
     pairs, best, mean = score_matches(refs, candidates, sets)
     complete = not missing and mean is not None
     return {"video_id": group["video_id"], "status": "complete" if complete else "incomplete",
@@ -290,14 +319,20 @@ def score_group(input_root: Path, out: Path, group: dict, model: str, effort: st
 
 
 def report(input_root: Path, out: Path, plan: dict) -> dict:
-    groups = [score_group(input_root, out, group, plan["model"], plan["reasoning_effort"])
+    backend = plan.get("backend", "api")
+    groups = [score_group(input_root, out, group, plan["model"], plan["reasoning_effort"], backend)
               for group in plan["groups"]]
-    complete = [group["score"] for group in groups if group["score"] is not None]
-    summary = {"protocol": plan["protocol"], "model": plan["model"],
+    complete = [g for g in groups if g["status"] == "complete"]
+    summary = {"protocol": plan["protocol"], "model": plan["model"], "backend": backend,
                "reasoning_effort": plan["reasoning_effort"],
                "completed_longforms": len(complete), "total_longforms": len(groups),
-               "mean_complete_longform_score": sum(complete) / len(complete) if complete else None,
                "groups": groups}
+    if plan["protocol"] == "pair_union_v2":
+        summary.update(ranked=plan["ranked"], excluded=plan["excluded"],
+                       mean_scores=aggregate(groups, plan["ranked"]))
+    else:
+        summary["mean_complete_longform_score"] = (
+            sum(g["score"] for g in complete) / len(complete) if complete else None)
     write_json(out / "report.json", summary)
     return summary
 
@@ -308,7 +343,8 @@ def main():
     parser.add_argument("--input-root", type=Path, required=True,
                         help="Private directory with manifest.json, exams/, and inputs/")
     parser.add_argument("--out", type=Path, required=True)
-    parser.add_argument("--model", required=True, help="API model ID; no silent fallback")
+    parser.add_argument("--model", required=True, help="Model ID; no silent fallback")
+    parser.add_argument("--backend", choices=["api", "codex"], default="api")
     parser.add_argument("--reasoning-effort", default="medium")
     parser.add_argument("--env-file", type=Path)
     parser.add_argument("--workers", type=int, default=1)
@@ -317,25 +353,26 @@ def main():
     args = parser.parse_args()
     if args.workers < 1 or args.workers > 8 or args.timeout < 1:
         parser.error("workers must be 1..8 and timeout positive")
-    plan = load_plan(args.input_root, args.out, args.model, args.reasoning_effort)
+    plan = load_plan(args.input_root, args.out, args.model, args.reasoning_effort, args.backend)
     if args.command == "prepare":
-        print(json.dumps({"longforms": len(plan["groups"]), "planned_calls": plan["planned_calls"]}))
+        print(json.dumps({"protocol": plan["protocol"], "longforms": len(plan["groups"]),
+                          "excluded": len(plan.get("excluded", [])), "planned_calls": plan["planned_calls"]}))
         return
     if args.command == "report":
         result = report(args.input_root, args.out, plan)
         print(json.dumps({k: v for k, v in result.items() if k != "groups"}, ensure_ascii=False))
         return
-    key = api_key(args.env_file)
-    jobs = [(g, s) for g in plan["groups"] for s in g["shorts"]]
+    jobs = [(g, s) for g in plan["groups"] for s in g["shorts"] if s.get("question_ids") != []]
     if args.max_calls is not None:
         if args.max_calls < 0:
             parser.error("max-calls must be nonnegative")
         jobs = jobs[:args.max_calls]
+    key = api_key(args.env_file) if jobs and args.backend == "api" else ""
     started = time.monotonic()
     failures = []
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
         futures = {pool.submit(run_short, args.input_root, args.out, g, s,
-                               args.model, args.reasoning_effort, key, args.timeout):
+                               args.model, args.reasoning_effort, key, args.timeout, args.backend):
                    (g["video_id"], s["short_id"]) for g, s in jobs}
         for future in as_completed(futures):
             video_id, short_id = futures[future]
