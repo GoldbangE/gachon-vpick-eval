@@ -1,0 +1,15 @@
+{
+  "model": "claude-sonnet-5-5",
+  "effort": "medium",
+  "max_tokens": 16000,
+  "k": 8,
+  "candidates": 16,
+  "target_sec": 60,
+  "repeats": 3,
+  "versions": {
+    "v1": {"prompt": "v1.txt", "summary": false},
+    "v2": {"prompt": "v2.txt", "summary": true},
+    "v3": {"prompt": "v3.txt", "summary": true},
+    "v4": {"prompt": "v3.txt", "summary": true, "rerank_prompt": "v4_rerank.txt"}
+  }
+}

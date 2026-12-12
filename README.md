@@ -1,5 +1,11 @@
 # VPICK 평가 구조
 
+**[생성기가 고른 구간 보기](data/README.md#생성기가-고른-구간)** · [구간 SQL](data/generator_segments.sql)에서 본편 88편의 후보 8,173건을 버전·회차·순위별로 조회할 수 있다. 기존 결과와 [크리에이터 참조 구간](data/vpick_reference_links.sql)을 비교할 때는 API 키나 장면 분석 파일이 필요 없다.
+
+**새로 숏폼 후보를 생성하려면 VPICK 장면 분석 JSON이 필수다.** [숏폼 후보 생성기](generator/README.md)는 영상 파일이나 YouTube 링크만으로 장면을 분석하지 않는다. [입력 JSON 형식과 예시](generator/README.md#입력-json-형식)에 맞춰 장면 분석 결과와 본편 정보를 준비한다.
+
+저장소 루트에서 `python generator/src/demo.py`를 실행하면 별도 JSON이나 API 키 없이 가상 장면 세 개에서 고른 두 구간과 평가용 CSV 형식을 확인할 수 있다.
+
 ![VPICK 평가의 0~3단계 전체 구조](pipeline_overview.svg)
 
 고정된 본편에서 **인간 참조 쇼츠와 VPICK 후보 쇼츠가 전달하는 내용의 겹침**을 평가한다. 본편 내용으로 공통 시험지를 만들고, 각 쇼츠가 사용한 원본 구간의 내용만으로 같은 시험지를 풀게 한다. 두 쇼츠가 맞힌 문항 ID 집합의 교집합과 합집합으로 쌍별 점수를 계산한다.

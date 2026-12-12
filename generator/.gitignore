@@ -1,0 +1,11 @@
+.env
+.env.*
+.venv/
+!config.json
+logs/
+outputs/
+__pycache__/
+*.py[cod]
+*.csv
+*.jsonl
+data/

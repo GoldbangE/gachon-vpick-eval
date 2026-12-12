@@ -6,13 +6,13 @@
 
 ## 입력
 
-`prepare.py`는 다음 로컬 파일을 받는다. 모두 비공개 자료다.
+`prepare.py`는 다음 로컬 파일을 받는다. [공개 구간 자료](../../data/README.md)에서 참조 시각과 자체 생성기 후보를 조회할 수 있다. 본편 기록과 시험지는 별도로 준비한다.
 
 | 인자 | 필요한 형식 |
 | --- | --- |
 | `--source-dir` | `<본편 ID>.json`: 1단계의 정리된 본편 정보 기록. `video_id`, `duration_sec`, `records`가 필요하다. |
 | `--exam-dir` | `finality.json`에 `status: final_for_evaluation`이 표시된 시험지 폴더와 `mcq_items/videos/<본편 ID>/items.json`. 데이터셋 확정 여부와 문항별 인간 검수 여부는 구분한다. |
-| `--candidate-csv` | `youtube_id`, `shortform_id`, `segments_ms` 열이 있는 VPIC 후보 구간 CSV. |
+| `--candidate-csv` | `youtube_id`, `shortform_id`, `segments_ms` 열이 있는 후보 구간 CSV. 자체 생성기는 [구간 SQL에서 한 버전·한 회차만 내보내서](../../data/README.md#평가용-csv-저장) 사용한다. |
 | `--reference-pairs-csv` | `slot`, `short_id`, `long_id` 열이 있는 참조 연결 CSV. |
 | `--reference-spans-csv` | `slot`, `span_index`, `long_start_s`, `long_end_s` 열이 있는 참조 세부 구간 CSV. |
 
